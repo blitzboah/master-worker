@@ -1,0 +1,19 @@
+package main
+
+import (
+	"fmt"
+	"master-worker/core"
+	"os"
+)
+
+func main() {
+	nodeType := os.Args[1]
+	switch nodeType {
+	case "master":
+		core.GetMasterNode().Start()
+	case "worker":
+		core.GetWorkerNode().Start()
+	default:
+		fmt.Println("invalid node lil bro")
+	}
+}
